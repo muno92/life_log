@@ -1,5 +1,6 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
+using System.Globalization;
 using SpeedTest;
 using SpreadSheet;
 
@@ -25,12 +26,12 @@ var jstNow = TimeZoneInfo.ConvertTimeFromUtc(utcNow, timeZoneInfo);
 
 var insertRow = new List<object>()
 {
-    jstNow.ToString("yyyy/MM/dd HH:mm:ss"),
-    output.Ping.Jitter.ToString("F"),
-    output.Ping.Latency.ToString("F"),
-    output.PacketLoss.ToString("F"),
-    ((double)output.Download.Bandwidth * 8 / 1000 / 1000).ToString("F"),
-    ((double)output.Upload.Bandwidth * 8 / 1000 / 1000).ToString("F"),
+    jstNow.ToString("yyyy/MM/dd HH:mm:ss", CultureInfo.InvariantCulture),
+    output.Ping.Jitter.ToString("F", CultureInfo.InvariantCulture),
+    output.Ping.Latency.ToString("F", CultureInfo.InvariantCulture),
+    output.PacketLoss.ToString("F", CultureInfo.InvariantCulture),
+    ((double)output.Download.Bandwidth * 8 / 1000 / 1000).ToString("F", CultureInfo.InvariantCulture),
+    ((double)output.Upload.Bandwidth * 8 / 1000 / 1000).ToString("F", CultureInfo.InvariantCulture),
     output.Server.Name,
 };
 
